@@ -1,0 +1,40 @@
+# Файл конфигурации деплоймента для Prefect
+# Генерируется командой `prefect init`, здесь написан вручную для наглядности
+
+name: workpool-example
+prefect-version: "3.0.0"
+
+# build/push используются при деплое в облако (Docker-образы и т.д.)
+# для локального запуска оставляем null
+build: null
+push: null
+
+# pull описывает, как воркер получает код потока перед запуском
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: "."
+
+deployments:
+  - name: daily-report
+    description: "Ежедневный отчёт по отделу"
+    tags:
+      - reporting
+      - example
+
+    # путь к файлу и имя функции-потока
+    entrypoint: flow.py:report_flow
+
+    # параметры по умолчанию; можно переопределить при запуске через UI или CLI
+    parameters:
+      source: database
+      department: analytics
+
+    # work pool, который будет выполнять этот деплоймент
+    work_pool:
+      name: my-pool
+      work_queue_name: default
+
+    schedules:
+      - cron: "0 9 * * 1-5"    # в 9:00 по будням
+        timezone: "Europe/Moscow"
+        active: true

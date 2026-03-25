@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Prefect
+.prefect/
+
+# Вывод скриптов
+output/
+
+# Среды и секреты
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
